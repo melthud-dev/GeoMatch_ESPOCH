@@ -1,0 +1,59 @@
+variable_id,name_es,category,canonical_unit,data_type,priority,primary_source_ids,model_role,temporal_interpretation
+precip_daily,precipitación diaria,clima,mm,raster_time_series,MVP,CHIRPS_V3 | INAMHI_ECU | IDEAM_COL,predictor,pronostico/proyeccion
+precip_monthly,precipitación mensual,clima,mm,raster_time_series,MVP,TERRACLIMATE | CHIRPS_V3,predictor,climatologia/proyeccion
+precip_max_1d,máxima precipitación en 1 día,extremos_climaticos,mm,derived_raster,N2,CHIRPS_V3,predictor,estadistica_extremos
+precip_max_3d,máxima precipitación acumulada en 3 días,extremos_climaticos,mm,derived_raster,N2,CHIRPS_V3,predictor,estadistica_extremos
+precip_max_5d,máxima precipitación acumulada en 5 días,extremos_climaticos,mm,derived_raster,N2,CHIRPS_V3,predictor,estadistica_extremos
+precip_max_7d,máxima precipitación acumulada en 7 días,extremos_climaticos,mm,derived_raster,N2,CHIRPS_V3,predictor,estadistica_extremos
+cdd,días secos consecutivos,extremos_climaticos,dias,derived_raster,N2,CHIRPS_V3,predictor,indice_historico
+tmin,temperatura mínima,clima,degC,raster_time_series,MVP,TERRACLIMATE | ERA5_LAND,predictor,pronostico/proyeccion
+tmean,temperatura media,clima,degC,raster_time_series,MVP,ERA5_LAND,predictor,pronostico/proyeccion
+tmax,temperatura máxima,clima,degC,raster_time_series,MVP,TERRACLIMATE | ERA5_LAND,predictor,pronostico/proyeccion
+heatwave,indicador de ola de calor,extremos_climaticos,boolean_or_days,derived_raster,N2,TERRACLIMATE | ERA5_LAND,predictor,indice_calibrado_local
+wind_u10,componente zonal del viento a 10 m,clima,m s-1,raster_time_series,MVP,ERA5_LAND,predictor,pronostico/climatologia
+wind_v10,componente meridional del viento a 10 m,clima,m s-1,raster_time_series,MVP,ERA5_LAND,predictor,pronostico/climatologia
+wind_speed,velocidad del viento,clima,m s-1,derived_raster,MVP,ERA5_LAND,predictor,derivada
+wind_direction_from,dirección meteorológica de procedencia,clima,grados_desde_norte,derived_raster,MVP,ERA5_LAND,predictor,derivada
+wind_gust,ráfaga máxima,extremos_climaticos,m s-1,raster_time_series,N2,ERA5_LAND,predictor,producto_especifico_revisar
+relative_humidity,humedad relativa,clima,percent,derived_or_observed,MVP,ERA5_LAND | INAMHI_ECU,predictor,derivada_u_observada
+surface_pressure,presión atmosférica de superficie,clima,Pa,raster_time_series,N2,ERA5_LAND,predictor,pronostico/climatologia
+solar_radiation,radiación solar,clima,J m-2_or_W m-2,raster_time_series,N2,ERA5_LAND | TERRACLIMATE,predictor,revisar_acumulacion
+vpd,déficit de presión de vapor,clima,kPa,raster_time_series,N2,TERRACLIMATE,predictor,climatologia
+soil_moisture,humedad del suelo,suelo_hidrologia,m3 m-3_or_mm,raster_time_series,MVP,ERA5_LAND | TERRACLIMATE,predictor,capas_y_unidad_explicitadas
+runoff,escorrentía,hidrologia,mm_or_m,raster_time_series,MVP,ERA5_LAND | TERRACLIMATE,predictor,balance_hidrico
+pet,evapotranspiración potencial,balance_hidrico,mm,raster_time_series,N2,TERRACLIMATE,predictor,climatologia
+aet,evapotranspiración real,balance_hidrico,mm,raster_time_series,N2,TERRACLIMATE,predictor,climatologia
+pdsi,Palmer Drought Severity Index,sequia,index,raster_time_series,MVP,TERRACLIMATE,predictor,indice
+spi,Standardized Precipitation Index,sequia,index,derived_raster,N2,CHIRPS_V3,predictor,definir_escala_temporal
+spei,Standardized Precipitation Evapotranspiration Index,sequia,index,derived_raster,N2,CHIRPS_V3 | TERRACLIMATE,predictor,definir_escala_temporal
+elevation,elevación,relieve,m,raster,MVP,COP_DEM_GLO30,static,estatica
+slope,pendiente,relieve,degrees_or_percent,derived_raster,MVP,COP_DEM_GLO30,predictor,derivada
+aspect,orientación de ladera,relieve,degrees_clockwise_from_north,derived_raster,N2,COP_DEM_GLO30,predictor,derivada
+curvature,curvatura del terreno,relieve,method_dependent,derived_raster,N2,COP_DEM_GLO30,predictor,derivada
+flow_direction,dirección de flujo,hidrologia,coded_direction,derived_raster,N2,COP_DEM_GLO30 | HYDROATLAS,predictor,derivada_acondicionada
+flow_accumulation,acumulación de flujo,hidrologia,cells_or_area,derived_raster,N2,COP_DEM_GLO30 | HYDROATLAS,predictor,derivada_acondicionada
+twi,índice topográfico de humedad,hidrologia,index,derived_raster,N2,COP_DEM_GLO30,predictor,derivada
+river_distance,distancia a río/quebrada,hidrologia,m,derived_raster,N2,HYDROATLAS,predictor,derivada
+basins,cuencas hidrográficas,hidrologia,geometry,vector,MVP,HYDROATLAS,static,estatica
+rivers,red de ríos,hidrologia,geometry,vector,MVP,HYDROATLAS,static,estatica
+surface_water,presencia histórica de agua superficial,hidrologia,percent_or_class,raster,N2,JRC_GSW,predictor,historica
+river_level,nivel de río,hidrologia,m,station_time_series,N2,INAMHI_ECU | IDEAM_COL,predictor,observada
+discharge,caudal,hidrologia,m3 s-1,station_time_series,N2,INAMHI_ECU | IDEAM_COL,predictor,observada/modelada
+land_cover,cobertura del suelo,cobertura_cambio,class,categorical_raster,MVP,ESA_WORLDCOVER_2021,predictor,epoca
+land_cover_change,cambio de cobertura,cobertura_cambio,class_transition,derived_raster,N2,ESA_WORLDCOVER_2021,predictor,comparacion_de_epocas
+built_surface,superficie construida,exposicion,m2_or_percent,raster,MVP,GHSL,exposure,epoca
+population_grid,población grillada,exposicion,persons_per_cell,raster,MVP,GHSL,exposure,epoca/modelada
+official_population_projection,proyección oficial de población,exposicion,persons,table,MVP,INEC_ECU_PROY2024,exposure,proyeccion_oficial
+soil_clay,contenido de arcilla por profundidad,suelos,g kg-1_or_percent,raster,N2,SOILGRIDS,predictor,modelada_con_incertidumbre
+soil_sand,contenido de arena por profundidad,suelos,g kg-1_or_percent,raster,N2,SOILGRIDS,predictor,modelada_con_incertidumbre
+soil_silt,contenido de limo por profundidad,suelos,g kg-1_or_percent,raster,N2,SOILGRIDS,predictor,modelada_con_incertidumbre
+soil_bulk_density,densidad aparente por profundidad,suelos,kg dm-3_or_product_scale,raster,N2,SOILGRIDS,predictor,modelada_con_incertidumbre
+soil_organic_carbon,carbono orgánico del suelo,suelos,g kg-1_or_product_scale,raster,N2,SOILGRIDS,predictor,modelada_con_incertidumbre
+active_fire,detección de fuego activo,incendios,event,point_table,MVP,NASA_FIRMS,label_or_predictor,casi_tiempo_real
+fire_radiative_power,potencia radiativa del fuego,incendios,MW,point_table,N2,NASA_FIRMS,label_or_predictor,observada_satelital
+landslide_event,evento histórico de deslizamiento,deslizamientos,event,point_table,MVP,NASA_GLC,label,historica_sesgada
+cyclone_track,trayectoria histórica de ciclón,ciclones,geometry_time,track_table,specialized,NOAA_IBTRACS,label,historica
+earthquake_event,evento sísmico,sismos,event,point_table,specialized,USGS_EQ,label,historica
+social_vulnerability,índice de vulnerabilidad social,vulnerabilidad,index,derived_polygon_table,N2,,exposure,derivada_de_censo_oficial
+critical_infrastructure,infraestructura crítica,exposicion,geometry,vector,N2,,exposure,inventario_oficial
+event_damage,daños y personas afectadas,eventos_observados,count_or_currency,event_table,N2,,label,registro_oficial

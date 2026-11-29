@@ -1,0 +1,97 @@
+# Parámetros del método de afinidad. Todo lo que afecte el ranking vive aquí y se documenta en docs/METODO.md.
+# Los variable_id y source_id remiten a catalog/variables.json y catalog/sources.json (kit científico)
+# y a catalog/sources_reto.json (fuentes del kit del reto). PESOS PROVISIONALES: se fijan con los postulados físicos.
+
+schema_version: "1.1"
+
+unidad:
+  tipo: buffer_circular
+  radio_km: 10
+  radios_sensibilidad_km: [5, 10, 25]
+  crs_metrico: utm_local_por_punto      # áreas y distancias siempre en CRS métrico (ver CLAUDE.md)
+  crs_intercambio: "EPSG:4326"
+
+paises: [ARG, COL, CUB, DOM, ECU]       # ISO3; ver config/countries.yaml
+
+dimensiones:
+  # peso = importancia relativa; tope = máximo aporte permitido al puntaje (anti-dominancia)
+  clima:
+    peso: 0.22
+    tope: 0.30
+    fuentes: [TERRACLIMATE, CHIRPS_V3]
+    variables: [precip_monthly, tmin, tmean, tmax, pet, pdsi]
+    columnas: [precip_anual_mm, tmean_c, tmin_c, tmax_c, pet_mm, pdsi]   # columnas del perfil en datos/processed/perfiles.csv
+    nota: normales climáticas del periodo común (definir); estacionalidad además del total anual
+  relieve:
+    peso: 0.08
+    tope: 0.30
+    fuentes: [COP_DEM_GLO30]
+    variables: [elevation, slope]
+    columnas: [elevation_m, slope_deg]   # columnas del perfil en datos/processed/perfiles.csv
+  hidrologia:
+    peso: 0.12
+    tope: 0.30
+    fuentes: [HYDROATLAS, JRC_GSW, OPEN_METEO_FLOOD_GLOFAS]
+    variables: [basins, runoff, surface_water, river_discharge]
+    columnas: [runoff_mm, surface_water_pct, river_discharge_m3s, river_discharge_cv]   # columnas del perfil en datos/processed/perfiles.csv
+    nota: agua superficial (JRC) + caudal modelado de la celda de 5 km (GloFAS v4 vía Open-Meteo; media y variabilidad estacional); runoff_mm sigue sin fuente (BasinATLAS no descargado)
+  cobertura:
+    peso: 0.13
+    tope: 0.30
+    fuentes: [ESA_WORLDCOVER_2021]
+    variables: [land_cover]
+    columnas: [tree_pct, crop_pct, grass_pct, urban_pct]   # columnas del perfil en datos/processed/perfiles.csv
+    nota: remuestreo por vecino más próximo (raster categórico)
+  exposicion:
+    peso: 0.15
+    tope: 0.30
+    fuentes: [GHSL]
+    variables: [population_grid, built_surface]
+    columnas: [pop_density_km2, built_pct]   # columnas del perfil en datos/processed/perfiles.csv
+  cambio_cobertura:
+    peso: 0.10
+    tope: 0.30
+    fuentes: [HANSEN_GFC]
+    variables: []                       # variable de reto: % pérdida de cobertura arbórea (no es deforestación permanente)
+    columnas: [forest_loss_pct]   # columnas del perfil en datos/processed/perfiles.csv
+  residuos:
+    peso: 0.10
+    tope: 0.30
+    fuentes: [OSM, CLIMATE_TRACE]
+    variables: []                       # presión posible; sin cobertura -> desconocido (nunca 0)
+    columnas: [waste_sites_10km]   # columnas del perfil en datos/processed/perfiles.csv
+  suelos:
+    peso: 0.10                           # nivel 2: activar si hay tiempo
+    tope: 0.30
+    fuentes: [SOILGRIDS]
+    variables: [soil_clay, soil_sand, soil_organic_carbon]
+    columnas: [soil_clay_pct, soil_sand_pct, soil_soc_gkg, soil_ph]   # SoilGrids 0-5 cm, media en el buffer
+
+faltantes:
+  politica: reponderar                  # nunca imputar cero
+  cobertura_minima_aviso: 0.6           # bajo este valor la app muestra advertencia
+
+similitud:
+  metodo: gower
+  baseline: euclidea_z
+  top_k: 5
+  exigir_otro_pais: true
+
+validacion:
+  # Eventos observados como validación independiente (no entran al perfil)
+  eventos: [NASA_GLC, NASA_FIRMS, NOAA_IBTRACS]
+  particion: bloques_espaciales         # evitar fuga espacial
+  nota_sesgo: los inventarios de eventos tienen sesgos de reporte (docs/08_limites_etica.md)
+
+sensibilidad:
+  perturbacion_pesos: 0.5
+
+confianza:
+  niveles_ref: config/confidence_levels.yaml
+  reglas_calidad_ref: config/quality_rules.yaml
+
+perfil:
+  archivo: datos/processed/perfiles.csv       # contrato: una fila por comunidad (id, nombre, iso3, lat, lon, columnas)
+  archivo_demo: datos/processed/perfiles_demo.csv   # SINTÉTICO: solo para probar la app
+  transformaciones: {pop_density_km2: log1p, waste_sites_10km: log1p, river_discharge_m3s: log1p}
+  umbral_coincide: 0.15

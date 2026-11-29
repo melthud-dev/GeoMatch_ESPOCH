@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.env
+.streamlit/secrets.toml
+.streamlit/credentials.toml
+Thumbs.db
+.DS_Store
+
+# Datos: no se versionan (ver docs/06_estructura_datos.md); se conservan solo .gitkeep y registros
+datos/raw/**
+!datos/raw/**/
+!datos/raw/**/.gitkeep
+datos/interim/**
+!datos/interim/.gitkeep
+datos/processed/**
+!datos/processed/.gitkeep
+datos/derived/series_diarias/
+*.tif
+*.nc
+*.gdb/

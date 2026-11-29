@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ambientia/affinity_output.schema.json",
+  "title": "Salida de afinidad ambiental entre dos comunidades",
+  "description": "Extensión del proyecto. El schema model_output del kit cubre pronósticos/proyecciones; la afinidad es una comparación de atributos territoriales (result_type de origen: static_attribute / observation), no un pronóstico.",
+  "type": "object",
+  "required": ["output_id", "issued_at", "origin", "candidate", "method", "similarity", "data_coverage", "variables", "sources", "limitations", "status"],
+  "properties": {
+    "output_id": {"type": "string"},
+    "issued_at": {"type": "string", "format": "date-time"},
+    "origin": {"$ref": "#/$defs/community"},
+    "candidate": {"$ref": "#/$defs/community"},
+    "method": {
+      "type": "object",
+      "required": ["name", "version", "unit_radius_km", "weights_ref"],
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"},
+        "unit_radius_km": {"type": "number"},
+        "weights_ref": {"type": "string"},
+        "baseline_name": {"type": "string"}
+      }
+    },
+    "similarity": {
+      "type": "object",
+      "required": ["score", "baseline_score", "rank"],
+      "properties": {
+        "score": {"type": "number", "minimum": 0, "maximum": 1},
+        "baseline_score": {"type": ["number", "null"]},
+        "rank": {"type": "integer", "minimum": 1}
+      }
+    },
+    "data_coverage": {"type": "number", "minimum": 0, "maximum": 1, "description": "Fracción del peso disponible; no es probabilidad ni exactitud."},
+    "low_coverage_warning": {"type": "boolean"},
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["variable_id", "state"],
+        "properties": {
+          "variable_id": {"type": "string"},
+          "origin_value": {"type": ["number", "null"]},
+          "candidate_value": {"type": ["number", "null"]},
+          "unit": {"type": "string"},
+          "normalized_diff": {"type": ["number", "null"]},
+          "weight": {"type": "number"},
+          "state": {"enum": ["coincide", "difiere", "desconocido"]}
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "version"],
+        "properties": {"source_id": {"type": "string"}, "version": {"type": "string"}, "period": {"type": "string"}}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "properties": {"method": {"type": "string"}, "period": {"type": "string"}, "metrics": {"type": "object"}}
+    },
+    "confidence_label": {"enum": ["very_low", "low", "moderate", "high", "very_high"]},
+    "confidence_evidence": {"type": "string"},
+    "limitations": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "status": {"enum": ["experimental", "official"]}
+  },
+  "$defs": {
+    "community": {
+      "type": "object",
+      "required": ["id", "name", "iso3"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "iso3": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "lat": {"type": "number"},
+        "lon": {"type": "number"}
+      }
+    }
+  }
+}

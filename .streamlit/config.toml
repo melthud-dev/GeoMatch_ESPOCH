@@ -1,0 +1,16 @@
+[theme]
+base = "dark"
+primaryColor = "#10b981"
+backgroundColor = "#040914"
+secondaryBackgroundColor = "#081020"
+textColor = "#f8fafc"
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"          # oculta «Deploy» (despliegue en la nube de Streamlit): no aplica a este prototipo

@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-11-27",
+  "origin": "Fuentes del kit del reto AmbientIA-CoAfina (fuentes.csv, revisión 2026-11-22) que NO figuran en catalog/sources.json. Datos leídos del kit del reto; no re-verificados en origen.",
+  "disclaimer": "Catálogo no equivale a dato descargado. Verificar versión, licencia y acceso al descargar.",
+  "sources": [
+    {
+      "source_id": "GEONAMES_CITIES500",
+      "name": "GeoNames cities500",
+      "access_url": "https://download.geonames.org/export/dump/cities500.zip",
+      "documentation_url": "https://download.geonames.org/export/dump/readme.txt",
+      "license_note": "CC BY 4.0 según el kit del reto",
+      "role": "localidades (puntos) = unidades a comparar",
+      "limitations": [
+        "Solo puntos, no límites administrativos",
+        "No es población actual validada"
+      ],
+      "verified_on": "2026-11-22"
+    },
+    {
+      "source_id": "HANSEN_GFC",
+      "name": "Global Forest Change v1.13 (GFC-2025)",
+      "access_url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "documentation_url": "https://glad.earthengine.app/view/global-forest-change",
+      "license_note": "CC BY 4.0 según el kit del reto",
+      "role": "pérdida de cobertura arbórea",
+      "limitations": [
+        "Pérdida de cobertura arbórea no equivale a deforestación permanente",
+        "Comparabilidad temporal limitada"
+      ],
+      "verified_on": "2026-11-22"
+    },
+    {
+      "source_id": "OSM",
+      "name": "OpenStreetMap (Geofabrik / Overpass)",
+      "access_url": "https://download.geofabrik.de/",
+      "documentation_url": "https://www.openstreetmap.org/copyright",
+      "license_note": "ODbL 1.0: atribución y share-alike en bases derivadas distribuidas",
+      "role": "infraestructura y sitios de residuos (presión posible)",
+      "limitations": [
+        "Cobertura voluntaria y desigual",
+        "Ausencia de registro no implica ausencia de residuos"
+      ],
+      "verified_on": "2026-11-22"
+    },
+    {
+      "source_id": "CLIMATE_TRACE",
+      "name": "Climate TRACE (solid-waste-disposal, 2024)",
+      "access_url": "https://climatetrace.org/data",
+      "documentation_url": "https://api.climatetrace.org/v7/docs/index.html",
+      "license_note": "CC BY 4.0 con excepciones de terceros según el kit del reto",
+      "role": "ilustrativo de presión de residuos",
+      "limitations": [
+        "API beta",
+        "Muestras de 3 registros por país en el kit",
+        "No es inventario oficial ni exhaustivo"
+      ],
+      "verified_on": "2026-11-22"
+    },
+    {
+      "source_id": "GEOBOUNDARIES",
+      "name": "geoBoundaries gbOpen",
+      "access_url": "https://www.geoboundaries.org/api.html",
+      "documentation_url": "https://www.geoboundaries.org/api.html",
+      "license_note": "Varia por pais segun la API (ARG CC BY 2.5; COL CC BY 4.0; CUB ODbL 1.0; DOM dominio publico; ECU CC0). Citar a geoBoundaries y a la fuente de cada pais; ODbL (Cuba) exige compartir igual si se redistribuyen derivados",
+      "role": "limites de provincia/region para resaltar la region de cada territorio en los mapas por pais",
+      "limitations": [
+        "Geometria simplificada: no sirve para calculos de area precisos",
+        "Limites de referencia, no oficiales de cada pais",
+        "Los perfiles de la base siguen siendo buffers de 10 km por localidad, no el poligono de la region"
+      ],
+      "verified_on": "2026-11-29 (ADM1 de ARG, COL, CUB, DOM y ECU descargados; licencias copiadas de la API, términos completos no revisados)"
+    },
+    {
+      "source_id": "NATURAL_EARTH_110M",
+      "name": "Natural Earth 1:110m admin-0",
+      "access_url": "https://naturalearth.s3.amazonaws.com/110m_cultural/ne_110m_admin_0_countries.zip",
+      "documentation_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license_note": "Dominio público",
+      "role": "mapa base",
+      "limitations": [
+        "Escala continental; omite islas pequeñas"
+      ],
+      "verified_on": "2026-11-22"
+    },
+    {
+      "source_id": "NASA_POWER",
+      "name": "NASA POWER Climatology API (MERRA-2), 1991-2020",
+      "access_url": "https://power.larc.nasa.gov/api/temporal/climatology/point",
+      "documentation_url": "https://power.larc.nasa.gov/docs/services/api/temporal/climatology/",
+      "license_note": "Datos NASA; verificar términos de uso y cita recomendada antes de redistribuir derivados",
+      "role": "climatología (precipitación, temperatura, viento, humedad) de localidades y zonas dibujadas",
+      "limitations": [
+        "Reanálisis regional, no observaciones",
+        "Celda ~0,5° x 0,625° (~50 km): varias localidades comparten valor",
+        "La elevación de la celda difiere de la del lugar en montaña",
+        "T2M_MAX/T2M_MIN 'ANN' de la fuente son extremos mensuales: se promedian los 12 meses",
+        "ET0 no es de la fuente: se estima por Hargreaves-Samani",
+        "Envía coordenadas al servicio externo"
+      ],
+      "verified_on": "2026-11-27 (consulta de prueba exitosa; términos no revisados)"
+    },
+    {
+      "source_id": "NASA_POWER_DAILY",
+      "name": "NASA POWER Daily API (MERRA-2), 1991-2024",
+      "access_url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "documentation_url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+      "license_note": "Datos NASA; verificar términos y cita antes de redistribuir derivados",
+      "role": "serie diaria histórica para la expectativa climática por fecha (T2M, T2M_MAX, T2M_MIN, PRECTOTCORR, ALLSKY_SFC_SW_DWN)",
+      "limitations": [
+        "Reanálisis regional (~50 km), no observaciones",
+        "Unidades verificadas en la respuesta de la API: °C, mm/día, MJ/m²/día",
+        "Valor de relleno -999 se trata como faltante"
+      ],
+      "verified_on": "2026-11-28 (consulta de prueba exitosa; términos no revisados)"
+    },
+    {
+      "source_id": "OPEN_METEO_FORECAST",
+      "name": "Open-Meteo Forecast API (NWP)",
+      "access_url": "https://api.open-meteo.com/v1/forecast",
+      "documentation_url": "https://open-meteo.com/en/docs",
+      "license_note": "Verificar términos de uso (gratuito con condiciones) y atribución antes de publicar",
+      "role": "pronóstico físico numérico a ≤ 16 días para la predicción por fecha",
+      "limitations": [
+        "Determinista, sin probabilidades",
+        "La respuesta no indica el modelo concreto usado ('best match')",
+        "Solo 16 días"
+      ],
+      "verified_on": "2026-11-28 (consulta de prueba exitosa; términos no revisados)"
+    },
+    {
+      "source_id": "GHS_POP_R2023A",
+      "name": "GHS POP R2023A (E2020, 1 km, Mollweide)",
+      "access_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_1000/V1-0/tiles/",
+      "documentation_url": "https://human-settlement.emergency.copernicus.eu/",
+      "license_note": "CC BY 4.0 segun el repositorio del reto; revisar copyright.txt del JRC",
+      "role": "densidad de poblacion (personas/km2) en el buffer de 10 km de cada localidad",
+      "limitations": [
+        "Resolucion 1 km: el buffer de 10 km usa ~300 celdas",
+        "Poblacion modelada (desagregacion de censos), no un censo",
+        "Epoca 2020"
+      ],
+      "verified_on": "2026-11-29 (22 teselas descargadas, 84 MB entre POP y BUILT_S)"
+    },
+    {
+      "source_id": "GHS_BUILT_S_R2023A",
+      "name": "GHS BUILT-S R2023A (E2020, 1 km, Mollweide)",
+      "access_url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_1000/V1-0/tiles/",
+      "documentation_url": "https://human-settlement.emergency.copernicus.eu/",
+      "license_note": "CC BY 4.0 segun el repositorio del reto; revisar copyright.txt del JRC",
+      "role": "superficie construida (% de celda) en el buffer de 10 km",
+      "limitations": [
+        "Resolucion 1 km",
+        "Superficie construida estimada por satelite: no distingue uso"
+      ],
+      "verified_on": "2026-11-29 (descargado)"
+    },
+    {
+      "source_id": "CLIMATE_TRACE_V7",
+      "name": "Climate TRACE API v7 - solid-waste-disposal 2024",
+      "access_url": "https://api.climatetrace.org/v7/sources",
+      "documentation_url": "https://api.climatetrace.org/v7/docs/index.html",
+      "license_note": "CC BY 4.0 con excepciones de terceros (https://climatetrace.org/terms)",
+      "role": "sitios de disposicion de residuos documentados a <=10 km",
+      "limitations": [
+        "API en beta",
+        "Lista solo sitios detectados/modelados: 0 no prueba ausencia",
+        "143 sitios en los 5 paises (ARG 69, COL 20, CUB 7, DOM 39, ECU 8)"
+      ],
+      "verified_on": "2026-11-29 (descargado; terminos no revisados)"
+    },
+    {
+      "source_id": "OPEN_METEO_FLOOD_GLOFAS",
+      "name": "Open-Meteo Flood API (GloFAS v4, river_discharge)",
+      "access_url": "https://flood-api.open-meteo.com/v1/flood",
+      "documentation_url": "https://open-meteo.com/en/docs/flood-api",
+      "license_note": "Datos CC BY 4.0 (atribucion a Open-Meteo/GloFAS-Copernicus); uso gratuito solo NO comercial, < 10.000 llamadas/dia, 600/min (terminos de open-meteo.com/en/terms)",
+      "role": "caudal medio de rio y variabilidad estacional por localidad y por zona dibujada (hidrologia)",
+      "limitations": [
+        "Rejilla de 0,05 (~5 km): la celda puede no coincidir con el rio cercano (lo advierte la propia documentacion)",
+        "Valor modelado, no medido en estacion",
+        "Perfil por 4 ventanas de 14 dias de 2021: caudal medio y variabilidad estacional aproximados, no un regimen completo",
+        "Envia coordenadas al servicio externo",
+        "Sin garantia de disponibilidad"
+      ],
+      "verified_on": "2026-11-29 (consulta de prueba exitosa; terminos leidos en open-meteo.com/en/terms y /pricing)"
+    }
+  ],
+  "aliases": {
+    "BASINATLAS": "HYDROATLAS",
+    "GHS_POP": "GHSL",
+    "GHS_BUILT_S": "GHSL",
+    "WORLDCOVER": "ESA_WORLDCOVER_2021",
+    "TRACE": "CLIMATE_TRACE",
+    "GFC": "HANSEN_GFC",
+    "POWER": "NASA_POWER"
+  }
+}

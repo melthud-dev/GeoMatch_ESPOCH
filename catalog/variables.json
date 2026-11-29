@@ -1,0 +1,769 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-11-27",
+  "variables": [
+    {
+      "variable_id": "precip_daily",
+      "name_es": "precipitación diaria",
+      "category": "clima",
+      "canonical_unit": "mm",
+      "data_type": "raster_time_series",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "CHIRPS_V3",
+        "INAMHI_ECU",
+        "IDEAM_COL"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "pronostico/proyeccion"
+    },
+    {
+      "variable_id": "precip_monthly",
+      "name_es": "precipitación mensual",
+      "category": "clima",
+      "canonical_unit": "mm",
+      "data_type": "raster_time_series",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "TERRACLIMATE",
+        "CHIRPS_V3"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "climatologia/proyeccion"
+    },
+    {
+      "variable_id": "precip_max_1d",
+      "name_es": "máxima precipitación en 1 día",
+      "category": "extremos_climaticos",
+      "canonical_unit": "mm",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "CHIRPS_V3"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "estadistica_extremos"
+    },
+    {
+      "variable_id": "precip_max_3d",
+      "name_es": "máxima precipitación acumulada en 3 días",
+      "category": "extremos_climaticos",
+      "canonical_unit": "mm",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "CHIRPS_V3"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "estadistica_extremos"
+    },
+    {
+      "variable_id": "precip_max_5d",
+      "name_es": "máxima precipitación acumulada en 5 días",
+      "category": "extremos_climaticos",
+      "canonical_unit": "mm",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "CHIRPS_V3"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "estadistica_extremos"
+    },
+    {
+      "variable_id": "precip_max_7d",
+      "name_es": "máxima precipitación acumulada en 7 días",
+      "category": "extremos_climaticos",
+      "canonical_unit": "mm",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "CHIRPS_V3"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "estadistica_extremos"
+    },
+    {
+      "variable_id": "cdd",
+      "name_es": "días secos consecutivos",
+      "category": "extremos_climaticos",
+      "canonical_unit": "dias",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "CHIRPS_V3"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "indice_historico"
+    },
+    {
+      "variable_id": "tmin",
+      "name_es": "temperatura mínima",
+      "category": "clima",
+      "canonical_unit": "degC",
+      "data_type": "raster_time_series",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "TERRACLIMATE",
+        "ERA5_LAND"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "pronostico/proyeccion"
+    },
+    {
+      "variable_id": "tmean",
+      "name_es": "temperatura media",
+      "category": "clima",
+      "canonical_unit": "degC",
+      "data_type": "raster_time_series",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "ERA5_LAND"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "pronostico/proyeccion"
+    },
+    {
+      "variable_id": "tmax",
+      "name_es": "temperatura máxima",
+      "category": "clima",
+      "canonical_unit": "degC",
+      "data_type": "raster_time_series",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "TERRACLIMATE",
+        "ERA5_LAND"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "pronostico/proyeccion"
+    },
+    {
+      "variable_id": "heatwave",
+      "name_es": "indicador de ola de calor",
+      "category": "extremos_climaticos",
+      "canonical_unit": "boolean_or_days",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "TERRACLIMATE",
+        "ERA5_LAND"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "indice_calibrado_local"
+    },
+    {
+      "variable_id": "wind_u10",
+      "name_es": "componente zonal del viento a 10 m",
+      "category": "clima",
+      "canonical_unit": "m s-1",
+      "data_type": "raster_time_series",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "ERA5_LAND"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "pronostico/climatologia"
+    },
+    {
+      "variable_id": "wind_v10",
+      "name_es": "componente meridional del viento a 10 m",
+      "category": "clima",
+      "canonical_unit": "m s-1",
+      "data_type": "raster_time_series",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "ERA5_LAND"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "pronostico/climatologia"
+    },
+    {
+      "variable_id": "wind_speed",
+      "name_es": "velocidad del viento",
+      "category": "clima",
+      "canonical_unit": "m s-1",
+      "data_type": "derived_raster",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "ERA5_LAND"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "derivada"
+    },
+    {
+      "variable_id": "wind_direction_from",
+      "name_es": "dirección meteorológica de procedencia",
+      "category": "clima",
+      "canonical_unit": "grados_desde_norte",
+      "data_type": "derived_raster",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "ERA5_LAND"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "derivada"
+    },
+    {
+      "variable_id": "wind_gust",
+      "name_es": "ráfaga máxima",
+      "category": "extremos_climaticos",
+      "canonical_unit": "m s-1",
+      "data_type": "raster_time_series",
+      "priority": "N2",
+      "primary_source_ids": [
+        "ERA5_LAND"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "producto_especifico_revisar"
+    },
+    {
+      "variable_id": "relative_humidity",
+      "name_es": "humedad relativa",
+      "category": "clima",
+      "canonical_unit": "percent",
+      "data_type": "derived_or_observed",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "ERA5_LAND",
+        "INAMHI_ECU"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "derivada_u_observada"
+    },
+    {
+      "variable_id": "surface_pressure",
+      "name_es": "presión atmosférica de superficie",
+      "category": "clima",
+      "canonical_unit": "Pa",
+      "data_type": "raster_time_series",
+      "priority": "N2",
+      "primary_source_ids": [
+        "ERA5_LAND"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "pronostico/climatologia"
+    },
+    {
+      "variable_id": "solar_radiation",
+      "name_es": "radiación solar",
+      "category": "clima",
+      "canonical_unit": "J m-2_or_W m-2",
+      "data_type": "raster_time_series",
+      "priority": "N2",
+      "primary_source_ids": [
+        "ERA5_LAND",
+        "TERRACLIMATE"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "revisar_acumulacion"
+    },
+    {
+      "variable_id": "vpd",
+      "name_es": "déficit de presión de vapor",
+      "category": "clima",
+      "canonical_unit": "kPa",
+      "data_type": "raster_time_series",
+      "priority": "N2",
+      "primary_source_ids": [
+        "TERRACLIMATE"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "climatologia"
+    },
+    {
+      "variable_id": "soil_moisture",
+      "name_es": "humedad del suelo",
+      "category": "suelo_hidrologia",
+      "canonical_unit": "m3 m-3_or_mm",
+      "data_type": "raster_time_series",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "ERA5_LAND",
+        "TERRACLIMATE"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "capas_y_unidad_explicitadas"
+    },
+    {
+      "variable_id": "runoff",
+      "name_es": "escorrentía",
+      "category": "hidrologia",
+      "canonical_unit": "mm_or_m",
+      "data_type": "raster_time_series",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "ERA5_LAND",
+        "TERRACLIMATE"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "balance_hidrico"
+    },
+    {
+      "variable_id": "pet",
+      "name_es": "evapotranspiración potencial",
+      "category": "balance_hidrico",
+      "canonical_unit": "mm",
+      "data_type": "raster_time_series",
+      "priority": "N2",
+      "primary_source_ids": [
+        "TERRACLIMATE"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "climatologia"
+    },
+    {
+      "variable_id": "aet",
+      "name_es": "evapotranspiración real",
+      "category": "balance_hidrico",
+      "canonical_unit": "mm",
+      "data_type": "raster_time_series",
+      "priority": "N2",
+      "primary_source_ids": [
+        "TERRACLIMATE"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "climatologia"
+    },
+    {
+      "variable_id": "pdsi",
+      "name_es": "Palmer Drought Severity Index",
+      "category": "sequia",
+      "canonical_unit": "index",
+      "data_type": "raster_time_series",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "TERRACLIMATE"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "indice"
+    },
+    {
+      "variable_id": "spi",
+      "name_es": "Standardized Precipitation Index",
+      "category": "sequia",
+      "canonical_unit": "index",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "CHIRPS_V3"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "definir_escala_temporal"
+    },
+    {
+      "variable_id": "spei",
+      "name_es": "Standardized Precipitation Evapotranspiration Index",
+      "category": "sequia",
+      "canonical_unit": "index",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "CHIRPS_V3",
+        "TERRACLIMATE"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "definir_escala_temporal"
+    },
+    {
+      "variable_id": "elevation",
+      "name_es": "elevación",
+      "category": "relieve",
+      "canonical_unit": "m",
+      "data_type": "raster",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "COP_DEM_GLO30"
+      ],
+      "model_role": "static",
+      "temporal_interpretation": "estatica"
+    },
+    {
+      "variable_id": "slope",
+      "name_es": "pendiente",
+      "category": "relieve",
+      "canonical_unit": "degrees_or_percent",
+      "data_type": "derived_raster",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "COP_DEM_GLO30"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "derivada"
+    },
+    {
+      "variable_id": "aspect",
+      "name_es": "orientación de ladera",
+      "category": "relieve",
+      "canonical_unit": "degrees_clockwise_from_north",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "COP_DEM_GLO30"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "derivada"
+    },
+    {
+      "variable_id": "curvature",
+      "name_es": "curvatura del terreno",
+      "category": "relieve",
+      "canonical_unit": "method_dependent",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "COP_DEM_GLO30"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "derivada"
+    },
+    {
+      "variable_id": "flow_direction",
+      "name_es": "dirección de flujo",
+      "category": "hidrologia",
+      "canonical_unit": "coded_direction",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "COP_DEM_GLO30",
+        "HYDROATLAS"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "derivada_acondicionada"
+    },
+    {
+      "variable_id": "flow_accumulation",
+      "name_es": "acumulación de flujo",
+      "category": "hidrologia",
+      "canonical_unit": "cells_or_area",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "COP_DEM_GLO30",
+        "HYDROATLAS"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "derivada_acondicionada"
+    },
+    {
+      "variable_id": "twi",
+      "name_es": "índice topográfico de humedad",
+      "category": "hidrologia",
+      "canonical_unit": "index",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "COP_DEM_GLO30"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "derivada"
+    },
+    {
+      "variable_id": "river_distance",
+      "name_es": "distancia a río/quebrada",
+      "category": "hidrologia",
+      "canonical_unit": "m",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "HYDROATLAS"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "derivada"
+    },
+    {
+      "variable_id": "basins",
+      "name_es": "cuencas hidrográficas",
+      "category": "hidrologia",
+      "canonical_unit": "geometry",
+      "data_type": "vector",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "HYDROATLAS"
+      ],
+      "model_role": "static",
+      "temporal_interpretation": "estatica"
+    },
+    {
+      "variable_id": "rivers",
+      "name_es": "red de ríos",
+      "category": "hidrologia",
+      "canonical_unit": "geometry",
+      "data_type": "vector",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "HYDROATLAS"
+      ],
+      "model_role": "static",
+      "temporal_interpretation": "estatica"
+    },
+    {
+      "variable_id": "surface_water",
+      "name_es": "presencia histórica de agua superficial",
+      "category": "hidrologia",
+      "canonical_unit": "percent_or_class",
+      "data_type": "raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "JRC_GSW"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "historica"
+    },
+    {
+      "variable_id": "river_level",
+      "name_es": "nivel de río",
+      "category": "hidrologia",
+      "canonical_unit": "m",
+      "data_type": "station_time_series",
+      "priority": "N2",
+      "primary_source_ids": [
+        "INAMHI_ECU",
+        "IDEAM_COL"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "observada"
+    },
+    {
+      "variable_id": "discharge",
+      "name_es": "caudal",
+      "category": "hidrologia",
+      "canonical_unit": "m3 s-1",
+      "data_type": "station_time_series",
+      "priority": "N2",
+      "primary_source_ids": [
+        "INAMHI_ECU",
+        "IDEAM_COL"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "observada/modelada"
+    },
+    {
+      "variable_id": "land_cover",
+      "name_es": "cobertura del suelo",
+      "category": "cobertura_cambio",
+      "canonical_unit": "class",
+      "data_type": "categorical_raster",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "ESA_WORLDCOVER_2021"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "epoca"
+    },
+    {
+      "variable_id": "land_cover_change",
+      "name_es": "cambio de cobertura",
+      "category": "cobertura_cambio",
+      "canonical_unit": "class_transition",
+      "data_type": "derived_raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "ESA_WORLDCOVER_2021"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "comparacion_de_epocas"
+    },
+    {
+      "variable_id": "built_surface",
+      "name_es": "superficie construida",
+      "category": "exposicion",
+      "canonical_unit": "m2_or_percent",
+      "data_type": "raster",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "GHSL"
+      ],
+      "model_role": "exposure",
+      "temporal_interpretation": "epoca"
+    },
+    {
+      "variable_id": "population_grid",
+      "name_es": "población grillada",
+      "category": "exposicion",
+      "canonical_unit": "persons_per_cell",
+      "data_type": "raster",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "GHSL"
+      ],
+      "model_role": "exposure",
+      "temporal_interpretation": "epoca/modelada"
+    },
+    {
+      "variable_id": "official_population_projection",
+      "name_es": "proyección oficial de población",
+      "category": "exposicion",
+      "canonical_unit": "persons",
+      "data_type": "table",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "INEC_ECU_PROY2024"
+      ],
+      "model_role": "exposure",
+      "temporal_interpretation": "proyeccion_oficial"
+    },
+    {
+      "variable_id": "soil_clay",
+      "name_es": "contenido de arcilla por profundidad",
+      "category": "suelos",
+      "canonical_unit": "g kg-1_or_percent",
+      "data_type": "raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "SOILGRIDS"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "modelada_con_incertidumbre"
+    },
+    {
+      "variable_id": "soil_sand",
+      "name_es": "contenido de arena por profundidad",
+      "category": "suelos",
+      "canonical_unit": "g kg-1_or_percent",
+      "data_type": "raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "SOILGRIDS"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "modelada_con_incertidumbre"
+    },
+    {
+      "variable_id": "soil_silt",
+      "name_es": "contenido de limo por profundidad",
+      "category": "suelos",
+      "canonical_unit": "g kg-1_or_percent",
+      "data_type": "raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "SOILGRIDS"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "modelada_con_incertidumbre"
+    },
+    {
+      "variable_id": "soil_bulk_density",
+      "name_es": "densidad aparente por profundidad",
+      "category": "suelos",
+      "canonical_unit": "kg dm-3_or_product_scale",
+      "data_type": "raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "SOILGRIDS"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "modelada_con_incertidumbre"
+    },
+    {
+      "variable_id": "soil_organic_carbon",
+      "name_es": "carbono orgánico del suelo",
+      "category": "suelos",
+      "canonical_unit": "g kg-1_or_product_scale",
+      "data_type": "raster",
+      "priority": "N2",
+      "primary_source_ids": [
+        "SOILGRIDS"
+      ],
+      "model_role": "predictor",
+      "temporal_interpretation": "modelada_con_incertidumbre"
+    },
+    {
+      "variable_id": "active_fire",
+      "name_es": "detección de fuego activo",
+      "category": "incendios",
+      "canonical_unit": "event",
+      "data_type": "point_table",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "NASA_FIRMS"
+      ],
+      "model_role": "label_or_predictor",
+      "temporal_interpretation": "casi_tiempo_real"
+    },
+    {
+      "variable_id": "fire_radiative_power",
+      "name_es": "potencia radiativa del fuego",
+      "category": "incendios",
+      "canonical_unit": "MW",
+      "data_type": "point_table",
+      "priority": "N2",
+      "primary_source_ids": [
+        "NASA_FIRMS"
+      ],
+      "model_role": "label_or_predictor",
+      "temporal_interpretation": "observada_satelital"
+    },
+    {
+      "variable_id": "landslide_event",
+      "name_es": "evento histórico de deslizamiento",
+      "category": "deslizamientos",
+      "canonical_unit": "event",
+      "data_type": "point_table",
+      "priority": "MVP",
+      "primary_source_ids": [
+        "NASA_GLC"
+      ],
+      "model_role": "label",
+      "temporal_interpretation": "historica_sesgada"
+    },
+    {
+      "variable_id": "cyclone_track",
+      "name_es": "trayectoria histórica de ciclón",
+      "category": "ciclones",
+      "canonical_unit": "geometry_time",
+      "data_type": "track_table",
+      "priority": "specialized",
+      "primary_source_ids": [
+        "NOAA_IBTRACS"
+      ],
+      "model_role": "label",
+      "temporal_interpretation": "historica"
+    },
+    {
+      "variable_id": "earthquake_event",
+      "name_es": "evento sísmico",
+      "category": "sismos",
+      "canonical_unit": "event",
+      "data_type": "point_table",
+      "priority": "specialized",
+      "primary_source_ids": [
+        "USGS_EQ"
+      ],
+      "model_role": "label",
+      "temporal_interpretation": "historica"
+    },
+    {
+      "variable_id": "social_vulnerability",
+      "name_es": "índice de vulnerabilidad social",
+      "category": "vulnerabilidad",
+      "canonical_unit": "index",
+      "data_type": "derived_polygon_table",
+      "priority": "N2",
+      "primary_source_ids": [],
+      "model_role": "exposure",
+      "temporal_interpretation": "derivada_de_censo_oficial"
+    },
+    {
+      "variable_id": "critical_infrastructure",
+      "name_es": "infraestructura crítica",
+      "category": "exposicion",
+      "canonical_unit": "geometry",
+      "data_type": "vector",
+      "priority": "N2",
+      "primary_source_ids": [],
+      "model_role": "exposure",
+      "temporal_interpretation": "inventario_oficial"
+    },
+    {
+      "variable_id": "event_damage",
+      "name_es": "daños y personas afectadas",
+      "category": "eventos_observados",
+      "canonical_unit": "count_or_currency",
+      "data_type": "event_table",
+      "priority": "N2",
+      "primary_source_ids": [],
+      "model_role": "label",
+      "temporal_interpretation": "registro_oficial"
+    }
+  ]
+}

@@ -1,0 +1,859 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-11-27",
+  "repository": "agusbrod-cell/AmbientIA-CoAfina",
+  "disclaimer": "Catálogo de acceso y trazabilidad; no implica que los datos estén incluidos. Verificar versión, licencia y endpoint al descargar.",
+  "sources": [
+    {
+      "source_id": "CHIRPS_V3",
+      "name": "CHIRPS v3",
+      "organization": "Climate Hazards Center, University of California, Santa Barbara",
+      "authority_type": "cientifica_academica",
+      "domains": [
+        "clima"
+      ],
+      "variables": [
+        "precipitacion"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+      "documentation_url": "https://www.chc.ucsb.edu/data/chirps3",
+      "access_mode": "descarga_directa",
+      "formats": [
+        "GeoTIFF",
+        "NetCDF"
+      ],
+      "temporal_resolution": [
+        "diaria",
+        "pentadal",
+        "mensual"
+      ],
+      "spatial_resolution": "0.05 grados para el producto global principal; comprobar el producto exacto",
+      "scientific_basis": "Producto satélite-estaciones para precipitación; usar la versión y familia de producto explícitas.",
+      "limitations": [
+        "El producto preliminar puede revisarse.",
+        "La incertidumbre aumenta donde hay pocas estaciones.",
+        "No sustituye por sí solo una estación local para validación de detalle."
+      ],
+      "license_note": "Verificar términos y atribución del producto descargado en la fecha de adquisición.",
+      "citation_hint": "Citar CHIRPS v3, UCSB Climate Hazards Center, versión/familia, periodo y fecha de descarga.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "ERA5_LAND",
+      "name": "ERA5-Land",
+      "organization": "Copernicus Climate Change Service / ECMWF",
+      "authority_type": "oficial_cientifica",
+      "domains": [
+        "clima",
+        "suelo",
+        "hidrologia"
+      ],
+      "variables": [
+        "u10",
+        "v10",
+        "temperatura_2m",
+        "punto_rocio_2m",
+        "presion_superficie",
+        "radiacion",
+        "escorrentia",
+        "humedad_suelo"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land",
+      "documentation_url": "https://confluence.ecmwf.int/spaces/CKB/pages/140385202/ERA5-Land+data+documentation",
+      "access_mode": "API_o_descarga_con_cuenta",
+      "formats": [
+        "GRIB",
+        "NetCDF"
+      ],
+      "temporal_resolution": [
+        "horaria",
+        "mensual_derivada"
+      ],
+      "spatial_resolution": "aprox. 0.1 grados; confirmar en el producto",
+      "scientific_basis": "Reanálisis de superficie terrestre consistente espacial y temporalmente.",
+      "limitations": [
+        "Es reanálisis, no observación directa.",
+        "Puede suavizar extremos y topografía compleja.",
+        "Las acumulaciones y convenciones de signo/unidad deben leerse en la documentación."
+      ],
+      "license_note": "Aplican términos de Copernicus Climate Data Store.",
+      "citation_hint": "Citar ERA5-Land, Copernicus/ECMWF, variable, versión/producto, periodo y fecha de acceso.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "TERRACLIMATE",
+      "name": "TerraClimate",
+      "organization": "Climatology Lab, University of California Merced / University of Idaho (origen del producto)",
+      "authority_type": "cientifica_academica",
+      "domains": [
+        "clima",
+        "balance_hidrico"
+      ],
+      "variables": [
+        "precipitacion_mensual",
+        "tmin",
+        "tmax",
+        "vpd",
+        "vap",
+        "pdsi",
+        "pet",
+        "aet",
+        "deficit_climatico",
+        "escorrentia",
+        "humedad_suelo",
+        "radiacion",
+        "viento_mensual"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://www.climatologylab.org/terraclimate/",
+      "documentation_url": "https://www.climatologylab.org/terraclimate/",
+      "access_mode": "descarga_directa",
+      "formats": [
+        "NetCDF"
+      ],
+      "temporal_resolution": [
+        "mensual"
+      ],
+      "spatial_resolution": "aprox. 1/24 grado; confirmar en versión descargada",
+      "scientific_basis": "Clima mensual y balance hídrico global; útil para climatologías y tendencias de escala mensual.",
+      "limitations": [
+        "No debe usarse como pronóstico operativo.",
+        "Hereda limitaciones de los datos que combina.",
+        "No representa microclimas ni extremos horarios."
+      ],
+      "license_note": "Verificar términos y cita de la versión descargada.",
+      "citation_hint": "Citar TerraClimate y el artículo/metadatos de la versión usada.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "COP_DEM_GLO30",
+      "name": "Copernicus DEM GLO-30",
+      "organization": "Copernicus Data Space Ecosystem / European Commission",
+      "authority_type": "oficial_cientifica",
+      "domains": [
+        "relieve"
+      ],
+      "variables": [
+        "elevacion",
+        "pendiente_derivada",
+        "aspecto_derivado",
+        "curvatura_derivada"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "documentation_url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM.html",
+      "access_mode": "portal_o_API",
+      "formats": [
+        "GeoTIFF"
+      ],
+      "temporal_resolution": [
+        "estatica"
+      ],
+      "spatial_resolution": "30 m nominal para GLO-30",
+      "scientific_basis": "Modelo digital de superficie global; derivados topográficos reproducibles.",
+      "limitations": [
+        "Es DSM, no necesariamente terreno desnudo.",
+        "Pendiente y flujo dependen de reproyección, acondicionamiento y algoritmo."
+      ],
+      "license_note": "Respetar condiciones y atribución Copernicus DEM.",
+      "citation_hint": "Citar Copernicus DEM GLO-30, edición y fecha de descarga; documentar derivados.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "HYDROATLAS",
+      "name": "HydroATLAS / HydroSHEDS",
+      "organization": "HydroSHEDS / WWF / McGill University y colaboradores",
+      "authority_type": "cientifica",
+      "domains": [
+        "hidrologia"
+      ],
+      "variables": [
+        "cuencas",
+        "rios",
+        "lagos",
+        "atributos_hidroambientales"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://www.hydrosheds.org/hydroatlas",
+      "documentation_url": "https://data.hydrosheds.org/file/technical-documentation/HydroATLAS_TechDoc_v10_1.pdf",
+      "access_mode": "descarga_directa",
+      "formats": [
+        "Shapefile",
+        "GeoPackage_conversion"
+      ],
+      "temporal_resolution": [
+        "estatica_o_climatologica"
+      ],
+      "spatial_resolution": "niveles de cuenca y red; consultar producto",
+      "scientific_basis": "Red hidrográfica y atributos hidroambientales armonizados globalmente.",
+      "limitations": [
+        "No sustituye cartografía nacional de mayor detalle.",
+        "La geometría puede no representar cauces pequeños."
+      ],
+      "license_note": "Verificar licencia específica de cada producto HydroSHEDS/HydroATLAS.",
+      "citation_hint": "Citar producto, versión, nivel y documentación técnica.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "ESA_WORLDCOVER_2021",
+      "name": "ESA WorldCover 2021 v200",
+      "organization": "European Space Agency y consorcio WorldCover",
+      "authority_type": "oficial_cientifica",
+      "domains": [
+        "cobertura_suelo"
+      ],
+      "variables": [
+        "cobertura_suelo"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://esa-worldcover.org/en/data-access",
+      "documentation_url": "https://esa-worldcover.org/en/data-access",
+      "access_mode": "descarga_directa",
+      "formats": [
+        "Cloud Optimized GeoTIFF"
+      ],
+      "temporal_resolution": [
+        "anual_producto_2021"
+      ],
+      "spatial_resolution": "10 m",
+      "scientific_basis": "Mapa global armonizado de cobertura del suelo.",
+      "limitations": [
+        "Cobertura no equivale a uso del suelo.",
+        "Existen errores de clasificación; validar localmente.",
+        "No interpolar categorías como si fueran valores continuos."
+      ],
+      "license_note": "CC BY 4.0 para el producto indicado; conservar atribución y comprobar versión.",
+      "citation_hint": "Citar ESA WorldCover 2021 v200 y fecha de acceso.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "JRC_GSW",
+      "name": "JRC Global Surface Water",
+      "organization": "Joint Research Centre, European Commission",
+      "authority_type": "oficial_cientifica",
+      "domains": [
+        "hidrologia",
+        "cobertura_suelo"
+      ],
+      "variables": [
+        "agua_superficial",
+        "ocurrencia_agua",
+        "estacionalidad_agua",
+        "transiciones_agua"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://global-surface-water.appspot.com/download",
+      "documentation_url": "https://data.jrc.ec.europa.eu/dataset/jrc-gswe-global-surface-water-explorer-v1",
+      "access_mode": "descarga_directa",
+      "formats": [
+        "GeoTIFF"
+      ],
+      "temporal_resolution": [
+        "historica",
+        "anual",
+        "mensual_segun_capa"
+      ],
+      "spatial_resolution": "30 m para capas principales; verificar versión",
+      "scientific_basis": "Historial satelital de presencia y dinámica de agua superficial.",
+      "limitations": [
+        "Agua observada históricamente no equivale a mapa hidráulico de inundación.",
+        "Nubosidad, vegetación y píxeles mixtos pueden afectar detección."
+      ],
+      "license_note": "Verificar licencia y cita de la versión vigente.",
+      "citation_hint": "Citar JRC Global Surface Water, versión, capa y periodo.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "SOILGRIDS",
+      "name": "SoilGrids",
+      "organization": "ISRIC – World Soil Information",
+      "authority_type": "cientifica_intergubernamental",
+      "domains": [
+        "suelos"
+      ],
+      "variables": [
+        "arcilla",
+        "arena",
+        "limo",
+        "carbono_organico",
+        "densidad_aparente",
+        "ph",
+        "capacidad_intercambio_cationico",
+        "nitrogeno"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://docs.isric.org/globaldata/soilgrids/",
+      "documentation_url": "https://docs.isric.org/globaldata/soilgrids/index.html",
+      "access_mode": "WCS_descarga_servicios",
+      "formats": [
+        "GeoTIFF",
+        "WCS"
+      ],
+      "temporal_resolution": [
+        "estatica_modelada"
+      ],
+      "spatial_resolution": "250 m para SoilGrids 2.x; confirmar capa",
+      "scientific_basis": "Mapeo digital global de propiedades del suelo por profundidad con incertidumbre asociada.",
+      "limitations": [
+        "Predicción modelada, no muestreo local.",
+        "Debe conservarse profundidad y cuantiles/incertidumbre.",
+        "No derivar parámetros geotécnicos sin validación."
+      ],
+      "license_note": "Consultar política de uso y atribución de ISRIC para la versión.",
+      "citation_hint": "Citar SoilGrids, versión, propiedad, profundidad, estadístico y fecha de acceso.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "GHSL",
+      "name": "Global Human Settlement Layer",
+      "organization": "Joint Research Centre, European Commission",
+      "authority_type": "oficial_cientifica",
+      "domains": [
+        "exposicion",
+        "poblacion",
+        "urbanizacion"
+      ],
+      "variables": [
+        "poblacion_grillada",
+        "superficie_construida",
+        "asentamientos"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://human-settlement.emergency.copernicus.eu/datasets.php",
+      "documentation_url": "https://data.jrc.ec.europa.eu/collection/ghsl/",
+      "access_mode": "descarga_directa",
+      "formats": [
+        "GeoTIFF"
+      ],
+      "temporal_resolution": [
+        "epocas_multitemporales"
+      ],
+      "spatial_resolution": "depende del producto",
+      "scientific_basis": "Capas globales armonizadas de población y superficie construida.",
+      "limitations": [
+        "Población grillada es una desagregación/modelado.",
+        "No reemplaza el censo oficial.",
+        "Evitar inferencias individuales."
+      ],
+      "license_note": "Uso abierto con atribución conforme a la ficha del producto.",
+      "citation_hint": "Citar GHSL, producto exacto, época, resolución y fecha de acceso.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "NASA_FIRMS",
+      "name": "Fire Information for Resource Management System (FIRMS)",
+      "organization": "NASA Earthdata / LANCE",
+      "authority_type": "oficial_cientifica",
+      "domains": [
+        "incendios"
+      ],
+      "variables": [
+        "focos_calor",
+        "incendios_activos",
+        "potencia_radiativa_fuego"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://firms.modaps.eosdis.nasa.gov/api/",
+      "documentation_url": "https://www.earthdata.nasa.gov/data/tools/firms",
+      "access_mode": "API_con_MAP_KEY_o_descarga",
+      "formats": [
+        "CSV",
+        "JSON",
+        "Shapefile",
+        "KML",
+        "WMS",
+        "WFS"
+      ],
+      "temporal_resolution": [
+        "casi_tiempo_real",
+        "historica"
+      ],
+      "spatial_resolution": "depende del sensor VIIRS/MODIS",
+      "scientific_basis": "Detecciones satelitales de anomalías térmicas y fuego activo.",
+      "limitations": [
+        "Una detección no equivale automáticamente a incendio confirmado.",
+        "Nubes y hora de paso generan omisiones.",
+        "Resolución y confianza dependen del sensor/producto."
+      ],
+      "license_note": "Cumplir atribución NASA/FIRMS y términos de API.",
+      "citation_hint": "Citar FIRMS, sensor/producto, fecha y criterio de confianza.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "NASA_GLC",
+      "name": "Global Landslide Catalog",
+      "organization": "NASA",
+      "authority_type": "oficial_cientifica",
+      "domains": [
+        "deslizamientos",
+        "eventos_observados"
+      ],
+      "variables": [
+        "eventos_deslizamiento_lluvia"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://data.nasa.gov/dataset/global-landslide-catalog-export",
+      "documentation_url": "https://data.nasa.gov/dataset/global-landslide-catalog-export",
+      "access_mode": "descarga_directa",
+      "formats": [
+        "CSV",
+        "JSON_segun_portal"
+      ],
+      "temporal_resolution": [
+        "eventos_historicos"
+      ],
+      "spatial_resolution": "puntos con precisión variable",
+      "scientific_basis": "Inventario global de deslizamientos disparados por lluvia compilado por NASA.",
+      "limitations": [
+        "Sesgo de reporte espacial y temporal.",
+        "No es un censo exhaustivo.",
+        "La precisión de ubicación varía."
+      ],
+      "license_note": "Verificar metadatos y términos del portal NASA Open Data.",
+      "citation_hint": "Citar NASA Global Landslide Catalog y fecha de exportación.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "NOAA_IBTRACS",
+      "name": "IBTrACS v4",
+      "organization": "NOAA National Centers for Environmental Information",
+      "authority_type": "oficial_cientifica",
+      "domains": [
+        "ciclones",
+        "oceano_costas",
+        "eventos_observados"
+      ],
+      "variables": [
+        "trayectorias_ciclon",
+        "viento_maximo_ciclon",
+        "presion_ciclon"
+      ],
+      "countries": [
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+      "documentation_url": "https://www.ncei.noaa.gov/sites/default/files/2025-04/IBTrACS_version4r01_Technical_Details.pdf",
+      "access_mode": "descarga_directa",
+      "formats": [
+        "NetCDF",
+        "CSV",
+        "Shapefile"
+      ],
+      "temporal_resolution": [
+        "trayectorias_historicas"
+      ],
+      "spatial_resolution": "puntos de trayectoria",
+      "scientific_basis": "Archivo mundial unificado de mejores trayectorias de ciclones tropicales.",
+      "limitations": [
+        "Agencias pueden discrepar; conservar campos por agencia.",
+        "Observaciones antiguas tienen mayor incertidumbre."
+      ],
+      "license_note": "Consultar términos y cita NOAA/NCEI.",
+      "citation_hint": "Citar IBTrACS, versión, cuenca, periodo y agencia/campo usado.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "USGS_EQ",
+      "name": "USGS Earthquake Catalog FDSN",
+      "organization": "United States Geological Survey",
+      "authority_type": "oficial_cientifica",
+      "domains": [
+        "sismos",
+        "eventos_observados"
+      ],
+      "variables": [
+        "sismos",
+        "magnitud",
+        "profundidad",
+        "mecanismo_focal_segun_evento"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "documentation_url": "https://earthquake.usgs.gov/fdsnws/event/1/docs.html",
+      "access_mode": "API_publica",
+      "formats": [
+        "GeoJSON",
+        "CSV",
+        "QuakeML",
+        "KML"
+      ],
+      "temporal_resolution": [
+        "eventos"
+      ],
+      "spatial_resolution": "ubicacion_evento_con_incertidumbre",
+      "scientific_basis": "Catálogo sísmico consultable mediante estándar FDSN.",
+      "limitations": [
+        "No permite predecir fecha y lugar de terremotos.",
+        "Magnitud, completitud e incertidumbre varían por periodo y red.",
+        "Priorizar catálogo nacional para detalle local cuando sea apropiado."
+      ],
+      "license_note": "Revisar políticas USGS y atribución del servicio.",
+      "citation_hint": "Citar USGS Earthquake Catalog, consulta, filtros y fecha de acceso.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "INEC_ECU_PROY2024",
+      "name": "Estimaciones y Proyecciones de Población de Ecuador, Revisión 2024",
+      "organization": "Instituto Nacional de Estadística y Censos del Ecuador",
+      "authority_type": "oficial_nacional",
+      "domains": [
+        "poblacion",
+        "proyecciones"
+      ],
+      "variables": [
+        "poblacion_proyectada",
+        "estructura_edad_sexo",
+        "area_residencia"
+      ],
+      "countries": [
+        "ECU"
+      ],
+      "access_url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Poblacion_y_Demografia/Proyecciones_Poblacionales/censo_2022/revision_2024/",
+      "documentation_url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Poblacion_y_Demografia/Proyecciones_Poblacionales/censo_2022/revision_2024/Metodologia_proy_rev2024.pdf",
+      "access_mode": "descarga_portal",
+      "formats": [
+        "XLSX",
+        "PDF",
+        "CSV_segun_recurso"
+      ],
+      "temporal_resolution": [
+        "anual_proyectada"
+      ],
+      "spatial_resolution": "nacional_provincial_cantonal_y_desagregaciones_publicadas",
+      "scientific_basis": "Proyección demográfica oficial basada en metodología documentada y componentes/cohortes.",
+      "limitations": [
+        "Es una proyección condicionada a supuestos.",
+        "No reinterpretar como conteo observado.",
+        "Conservar revisión, escenario, nivel y año base."
+      ],
+      "license_note": "Aplican condiciones de datos públicos del INEC; citar publicación y revisión.",
+      "citation_hint": "Citar INEC Ecuador, Revisión 2024, tabla/nivel territorial y año de consulta.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "INAMHI_ECU",
+      "name": "INAMHI Ecuador – geoservicios y datos hidrometeorológicos",
+      "organization": "Instituto Nacional de Meteorología e Hidrología",
+      "authority_type": "oficial_nacional",
+      "domains": [
+        "clima",
+        "hidrologia"
+      ],
+      "variables": [
+        "estaciones",
+        "precipitacion",
+        "temperatura",
+        "humedad",
+        "viento",
+        "nivel",
+        "caudal"
+      ],
+      "countries": [
+        "ECU"
+      ],
+      "access_url": "https://geoservicios.inamhi.gob.ec/",
+      "documentation_url": "https://servicios.inamhi.gob.ec/aplicaciones-web/",
+      "access_mode": "portal_servicios_y_solicitud_segun_producto",
+      "formats": [
+        "CSV",
+        "mapas",
+        "servicios_geograficos",
+        "PDF"
+      ],
+      "temporal_resolution": [
+        "horaria_diaria_mensual_segun_producto"
+      ],
+      "spatial_resolution": "estaciones_y_capas_nacionales",
+      "scientific_basis": "Fuente nacional oficial para observaciones y productos hidrometeorológicos de Ecuador.",
+      "limitations": [
+        "Disponibilidad y licencia pueden variar por producto.",
+        "Registrar estación, instrumento, control de calidad y faltantes."
+      ],
+      "license_note": "Verificar condiciones del recurso específico.",
+      "citation_hint": "Citar INAMHI, producto/estación, periodo, versión y fecha de descarga.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "IDEAM_COL",
+      "name": "IDEAM DHIME y datos abiertos",
+      "organization": "Instituto de Hidrología, Meteorología y Estudios Ambientales de Colombia",
+      "authority_type": "oficial_nacional",
+      "domains": [
+        "clima",
+        "hidrologia",
+        "ambiente"
+      ],
+      "variables": [
+        "estaciones",
+        "precipitacion",
+        "temperatura",
+        "viento",
+        "humedad",
+        "nivel",
+        "caudal"
+      ],
+      "countries": [
+        "COL"
+      ],
+      "access_url": "https://ideam.gov.co/dhime",
+      "documentation_url": "https://www.ideam.gov.co/transparencia/datos-abiertos",
+      "access_mode": "portal_y_descarga",
+      "formats": [
+        "CSV",
+        "XLSX",
+        "servicios_segun_producto"
+      ],
+      "temporal_resolution": [
+        "segun_producto"
+      ],
+      "spatial_resolution": "estaciones_y_capas_nacionales",
+      "scientific_basis": "Fuente oficial colombiana de información hidrológica, meteorológica y ambiental.",
+      "limitations": [
+        "Revisar banderas de calidad y continuidad de estaciones.",
+        "Las series pueden requerir registro o solicitud."
+      ],
+      "license_note": "Aplican términos del conjunto publicado en IDEAM/datos.gov.co.",
+      "citation_hint": "Citar IDEAM, conjunto/recurso, estación, periodo y fecha de acceso.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "SMN_ARG",
+      "name": "Servicio Meteorológico Nacional – datos abiertos",
+      "organization": "Servicio Meteorológico Nacional de Argentina",
+      "authority_type": "oficial_nacional",
+      "domains": [
+        "clima"
+      ],
+      "variables": [
+        "temperatura",
+        "presion",
+        "viento",
+        "humedad",
+        "observaciones_horarias",
+        "extremos_diarios"
+      ],
+      "countries": [
+        "ARG"
+      ],
+      "access_url": "https://www.datos.gob.ar/dataset/smn-datos-meteorologicos-horarios",
+      "documentation_url": "https://datos.gob.ar/dataset?organization=smn",
+      "access_mode": "descarga_directa_portal",
+      "formats": [
+        "ZIP",
+        "CSV"
+      ],
+      "temporal_resolution": [
+        "horaria",
+        "diaria"
+      ],
+      "spatial_resolution": "estaciones",
+      "scientific_basis": "Observaciones meteorológicas oficiales nacionales.",
+      "limitations": [
+        "Verificar cobertura temporal y metadatos por estación.",
+        "No asumir homogeneidad sin controlar cambios de estación/instrumento."
+      ],
+      "license_note": "Aplican términos del portal Datos Argentina y del recurso.",
+      "citation_hint": "Citar SMN Argentina, dataset/recurso, versión, estación y periodo.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "INDOMET_DOM",
+      "name": "Instituto Dominicano de Meteorología",
+      "organization": "INDOMET, República Dominicana",
+      "authority_type": "oficial_nacional",
+      "domains": [
+        "clima",
+        "marino"
+      ],
+      "variables": [
+        "pronosticos",
+        "boletines",
+        "precipitacion",
+        "temperatura",
+        "humedad",
+        "viento"
+      ],
+      "countries": [
+        "DOM"
+      ],
+      "access_url": "https://indomet.gob.do/",
+      "documentation_url": "https://indomet.gob.do/",
+      "access_mode": "portal_y_solicitud_segun_producto",
+      "formats": [
+        "HTML",
+        "PDF",
+        "datos_segun_producto"
+      ],
+      "temporal_resolution": [
+        "operativa_y_climatologica_segun_producto"
+      ],
+      "spatial_resolution": "nacional_y_estaciones_segun_producto",
+      "scientific_basis": "Autoridad meteorológica nacional de República Dominicana.",
+      "limitations": [
+        "No asumir API o descarga masiva si el portal no la publica.",
+        "Registrar boletín/producto y hora de emisión."
+      ],
+      "license_note": "Verificar condiciones del producto específico.",
+      "citation_hint": "Citar INDOMET, boletín/dataset, fecha-hora y fecha de acceso.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "INSMET_CUB",
+      "name": "Instituto de Meteorología de Cuba",
+      "organization": "INSMET, Cuba",
+      "authority_type": "oficial_nacional",
+      "domains": [
+        "clima",
+        "marino",
+        "ciclones"
+      ],
+      "variables": [
+        "pronosticos",
+        "avisos_ciclon",
+        "climatologia",
+        "observaciones_estacion"
+      ],
+      "countries": [
+        "CUB"
+      ],
+      "access_url": "http://www.insmet.cu/",
+      "documentation_url": "http://www.insmet.cu/",
+      "access_mode": "portal_y_solicitud_segun_producto",
+      "formats": [
+        "HTML",
+        "PDF",
+        "datos_segun_producto"
+      ],
+      "temporal_resolution": [
+        "operativa_y_climatologica_segun_producto"
+      ],
+      "spatial_resolution": "nacional_y_estaciones_segun_producto",
+      "scientific_basis": "Autoridad meteorológica nacional de Cuba.",
+      "limitations": [
+        "Acceso y formatos pueden ser heterogéneos.",
+        "No asumir descarga automatizada sin comprobar."
+      ],
+      "license_note": "Verificar condiciones del producto específico.",
+      "citation_hint": "Citar INSMET, producto/boletín, fecha-hora y acceso.",
+      "verified_on": "2026-11-27"
+    },
+    {
+      "source_id": "WMO_EPS_GUIDE",
+      "name": "Guidelines on Ensemble Prediction Systems and Forecasting (WMO-No. 1091)",
+      "organization": "World Meteorological Organization",
+      "authority_type": "normativa_cientifica_internacional",
+      "domains": [
+        "validacion",
+        "incertidumbre",
+        "pronostico"
+      ],
+      "variables": [
+        "ensambles",
+        "incertidumbre",
+        "verificacion"
+      ],
+      "countries": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ],
+      "access_url": "https://wmo.int/guidelines-ensemble-prediction-systems-and-forecasting",
+      "documentation_url": "https://library.wmo.int/viewer/48473/",
+      "access_mode": "documentacion",
+      "formats": [
+        "PDF",
+        "HTML"
+      ],
+      "temporal_resolution": [
+        "no_aplica"
+      ],
+      "spatial_resolution": "no_aplica",
+      "scientific_basis": "Guía internacional para predicción por ensambles e interpretación de incertidumbre.",
+      "limitations": [
+        "No reemplaza protocolos específicos por fenómeno."
+      ],
+      "license_note": "Citar WMO-No. 1091 conforme a la publicación.",
+      "citation_hint": "Citar WMO-No. 1091 y edición consultada.",
+      "verified_on": "2026-11-27"
+    }
+  ]
+}

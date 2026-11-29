@@ -1,0 +1,7 @@
+schema_version: "1.0"
+countries:
+  ARG: {name_es: Argentina, national_sources: [SMN_ARG]}
+  COL: {name_es: Colombia, national_sources: [IDEAM_COL]}
+  CUB: {name_es: Cuba, national_sources: [INSMET_CUB]}
+  DOM: {name_es: República Dominicana, national_sources: [INDOMET_DOM]}
+  ECU: {name_es: Ecuador, national_sources: [INAMHI_ECU, INEC_ECU_PROY2024]}

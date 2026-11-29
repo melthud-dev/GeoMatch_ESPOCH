@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+  #g{width:100%}
+  #btnLluvia{position:absolute;top:8px;left:8px;z-index:10;display:none;padding:6px 12px;border-radius:999px;border:1px solid #253d6b;
+    background:rgba(12,24,48,.92);color:#e2e8f0;font:600 12px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+  #btnLluvia:hover{border-color:#10b981;color:#fff}
+  #btnLluvia.on{border-color:#10b981}
+</style>
+<script src="plotly.min.js"></script></head>
+<body><button id="btnLluvia" type="button" title="Activa o desactiva la animación de la lluvia">🌧️ Animación: activada</button><div id="g"></div>
+<script>
+// Componente: figura Plotly 3D con animación de lluvia (gotas que caen). Plotly.js se sirve en local (sin CDN).
+// Botón «Animación»: activada = las gotas caen; desactivada = líneas rectas fijas (como la figura original).
+const enviar = (tipo, datos) => window.parent.postMessage(Object.assign({ isStreamlitMessage: true, type: tipo }, datos), "*");
+enviar("streamlit:componentReady", { apiVersion: 1 });
+const div = document.getElementById("g"), btn = document.getElementById("btnLluvia");
+let raf = null, ultimo = 0, animar = true, llActual = null, estatica = null;     // `animar` sobrevive a los re-renders de Streamlit
+
+try { if (localStorage.getItem("ambientia_lluvia_anim") === "0") animar = false; } catch (e) { /* sin almacenamiento: queda activada */ }
+
+function detener() { if (raf) cancelAnimationFrame(raf); raf = null; }
+
+function restaurarLineasRectas() {                              // vuelve a la traza original: líneas verticales fijas
+  if (!llActual || !estatica) return;
+  try { Plotly.restyle(div, { x: [estatica.x], y: [estatica.y], z: [estatica.z] }, [llActual.idx]); } catch (e) { /* aún sin dibujar */ }
+}
+
+function animarLluvia(ll) {
+  detener();
+  if (!ll || !ll.x || !ll.x.length || !animar || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const n = ll.x.length;
+  const fase = Float32Array.from({ length: n }, (_, i) => (i * 0.61803398875) % 1);       // fases repartidas, reproducibles
+  const vel = Float32Array.from({ length: n }, (_, i) => 0.55 + 0.45 * ((i * 0.7548776662) % 1));
+  const t0 = performance.now();
+  const paso = t => {
+    raf = requestAnimationFrame(paso);
+    if (document.hidden || t - ultimo < 40) return;                                         // ~25 cuadros/s
+    ultimo = t;
+    const s = (t - t0) / 1000, X = [], Y = [], Z = [];
+    for (let i = 0; i < n; i++) {
+      const f = (fase[i] + s * 0.45 * vel[i]) % 1;                                          // 0 = en la nube, 1 = en el suelo
+      const alto = ll.zt[i] - ll.zb[i];
+      const cabeza = ll.zt[i] - f * alto;
+      const cola = Math.min(ll.zt[i], cabeza + ll.largo * alto);
+      X.push(ll.x[i], ll.x[i], null); Y.push(ll.y[i], ll.y[i], null); Z.push(cola, cabeza, null);
+    }
+    try { Plotly.restyle(div, { x: [X], y: [Y], z: [Z] }, [ll.idx]); } catch (e) { /* aún sin dibujar: se reintenta en el siguiente cuadro */ }
+  };
+  raf = requestAnimationFrame(paso);
+}
+
+function pintarBoton() {
+  btn.textContent = animar ? "🌧️ Animación: activada" : "🌧️ Animación: desactivada";
+  btn.classList.toggle("on", animar);
+}
+
+btn.addEventListener("click", () => {
+  animar = !animar;
+  try { localStorage.setItem("ambientia_lluvia_anim", animar ? "1" : "0"); } catch (e) { /* ignorar */ }
+  pintarBoton();
+  if (animar) animarLluvia(llActual); else { detener(); restaurarLineasRectas(); }
+});
+
+window.addEventListener("message", ev => {
+  if (!ev.data || ev.data.type !== "streamlit:render") return;
+  const a = ev.data.args || {};
+  const fig = a.fig;
+  llActual = a.lluvia || null;
+  estatica = llActual && fig.data[llActual.idx] ? JSON.parse(JSON.stringify({ x: fig.data[llActual.idx].x, y: fig.data[llActual.idx].y, z: fig.data[llActual.idx].z })) : null;
+  btn.style.display = llActual ? "block" : "none";               // el botón solo aparece si la lluvia está activa en el gráfico
+  pintarBoton();
+  div.style.height = (a.alto || 700) + "px";
+  const alto = (a.alto || 700) + 4, fijarAlto = () => enviar("streamlit:setFrameHeight", { height: alto });
+  fijarAlto();                                                  // de inmediato, y otra vez cuando la pestaña/figura ya estén listas
+  fig.layout = Object.assign({}, fig.layout, { uirevision: a.rev || "fig", autosize: true, height: a.alto || 700 });
+  Plotly.react(div, fig.data, fig.layout, { responsive: true, displaylogo: false });   // la figura llega con las líneas rectas originales
+  // la promesa de Plotly 3D puede tardar si la pestaña estaba oculta: no se depende de ella
+  setTimeout(fijarAlto, 250); setTimeout(fijarAlto, 1000);
+  setTimeout(() => animarLluvia(llActual), 400);                 // si está desactivada, no hace nada y quedan las líneas rectas
+});
+window.addEventListener("resize", () => Plotly.Plots.resize(div));
+</script></body></html>

@@ -1,0 +1,15 @@
+numpy
+pandas
+geopandas
+shapely
+pyproj
+rasterio
+scikit-learn
+pyyaml
+requests
+streamlit
+pydeck
+plotly
+pytest
+folium
+streamlit-folium

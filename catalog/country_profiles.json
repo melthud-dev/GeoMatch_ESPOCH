@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "generated_on": "2026-11-27",
+  "countries": [
+    {
+      "iso3": "ECU",
+      "name_es": "Ecuador",
+      "priority_national_sources": [
+        "INAMHI_ECU",
+        "INEC_ECU_PROY2024"
+      ],
+      "special_modules": [
+        "volcanes",
+        "sismos",
+        "ENSO",
+        "costa_y_Galapagos"
+      ],
+      "notes": [
+        "Topografía andina exige validación local.",
+        "Usar proyección INEC oficial antes de crear una propia."
+      ]
+    },
+    {
+      "iso3": "COL",
+      "name_es": "Colombia",
+      "priority_national_sources": [
+        "IDEAM_COL"
+      ],
+      "special_modules": [
+        "deslizamientos",
+        "inundaciones",
+        "costa_Caribe_y_Pacifico",
+        "sismos"
+      ],
+      "notes": [
+        "DHIME/IDEAM es referencia nacional para series hidrometeorológicas."
+      ]
+    },
+    {
+      "iso3": "ARG",
+      "name_es": "Argentina",
+      "priority_national_sources": [
+        "SMN_ARG"
+      ],
+      "special_modules": [
+        "sequias",
+        "incendios",
+        "inundaciones",
+        "extremos_termicos"
+      ],
+      "notes": [
+        "Escala territorial amplia: validar por ecorregión y estación."
+      ]
+    },
+    {
+      "iso3": "DOM",
+      "name_es": "República Dominicana",
+      "priority_national_sources": [
+        "INDOMET_DOM"
+      ],
+      "special_modules": [
+        "ciclones",
+        "marejada",
+        "inundaciones",
+        "deslizamientos"
+      ],
+      "notes": [
+        "Registrar hora y vigencia de boletines operativos."
+      ]
+    },
+    {
+      "iso3": "CUB",
+      "name_es": "Cuba",
+      "priority_national_sources": [
+        "INSMET_CUB"
+      ],
+      "special_modules": [
+        "ciclones",
+        "marejada",
+        "sequias",
+        "costa"
+      ],
+      "notes": [
+        "IBTrACS es clave para historia ciclónica; contrastar con INSMET."
+      ]
+    }
+  ]
+}

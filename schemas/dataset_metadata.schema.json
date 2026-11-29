@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ambientia.local/schemas/dataset_metadata.schema.json",
+  "title": "AmbientIA Dataset Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset_id",
+    "country_iso3",
+    "variable_id",
+    "source_id",
+    "product_name",
+    "version",
+    "downloaded_at",
+    "temporal_coverage",
+    "spatial_resolution",
+    "temporal_resolution",
+    "units",
+    "crs",
+    "license",
+    "original_url",
+    "sha256",
+    "processing_level",
+    "quality"
+  ],
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "country_iso3": {
+      "enum": [
+        "ARG",
+        "COL",
+        "CUB",
+        "DOM",
+        "ECU"
+      ]
+    },
+    "variable_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "product_name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "downloaded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "temporal_coverage": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "end": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "spatial_resolution": {
+      "type": "string"
+    },
+    "temporal_resolution": {
+      "type": "string"
+    },
+    "units": {
+      "type": "string"
+    },
+    "crs": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "redistribution_allowed": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "original_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "processing_level": {
+      "enum": [
+        "raw",
+        "interim",
+        "processed",
+        "derived"
+      ]
+    },
+    "processing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "operation"
+        ],
+        "properties": {
+          "operation": {
+            "type": "string"
+          },
+          "parameters": {
+            "type": "object"
+          },
+          "code_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "parents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "status",
+        "missing_fraction"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unreviewed",
+            "warning",
+            "passed",
+            "failed"
+          ]
+        },
+        "missing_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "range_checks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "citation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

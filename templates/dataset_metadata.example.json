@@ -1,0 +1,36 @@
+{
+  "dataset_id": "ECU_precip_daily_chirps_v3_2020_2025_005deg",
+  "country_iso3": "ECU",
+  "variable_id": "precip_daily",
+  "source_id": "CHIRPS_V3",
+  "product_name": "CHIRPS v3 Daily",
+  "version": "3.0",
+  "downloaded_at": "2026-11-27T12:00:00Z",
+  "temporal_coverage": {
+    "start": "2020-01-01",
+    "end": "2025-12-31"
+  },
+  "spatial_resolution": "0.05 degrees",
+  "temporal_resolution": "daily",
+  "units": "mm/day",
+  "crs": "EPSG:4326",
+  "license": "VERIFY_AT_DOWNLOAD",
+  "redistribution_allowed": null,
+  "original_url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "processing_level": "raw",
+  "processing": [],
+  "parents": [],
+  "quality": {
+    "status": "unreviewed",
+    "missing_fraction": null,
+    "range_checks": [],
+    "notes": [
+      "Example only; replace all placeholders."
+    ]
+  },
+  "citation": "CHIRPS v3, UCSB Climate Hazards Center.",
+  "notes": [
+    "Este archivo es un ejemplo; no representa una descarga real."
+  ]
+}

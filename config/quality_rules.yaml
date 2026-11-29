@@ -1,0 +1,22 @@
+schema_version: "1.0"
+required_dataset_checks:
+  - checksum_sha256
+  - readable_format
+  - explicit_units
+  - explicit_crs
+  - temporal_coverage
+  - spatial_extent
+  - missing_fraction
+  - duplicate_keys
+  - physically_plausible_range
+  - license_recorded
+  - citation_recorded
+raster_rules:
+  categorical_resampling: nearest
+  continuous_resampling: document_method
+  area_distance_operations: projected_metric_crs
+prediction_rules:
+  require_out_of_sample_validation: true
+  require_calibration_for_probabilities: true
+  forbid_ambiguous_certainty_phrase: true
+  require_limitations: true

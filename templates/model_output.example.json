@@ -1,0 +1,70 @@
+{
+  "output_id": "EXAMPLE_ECU_RIOBAMBA_RAIN72H",
+  "issued_at": "2026-11-27T12:00:00Z",
+  "result_type": "forecast",
+  "target": {
+    "name": "precipitacion_acumulada_mayor_50mm",
+    "threshold": 50,
+    "unit": "mm"
+  },
+  "location": {
+    "id": "Riobamba-sector-014",
+    "geometry_ref": null,
+    "crs": "EPSG:4326",
+    "spatial_resolution": "sector"
+  },
+  "horizon": {
+    "start": "2026-11-28T00:00:00Z",
+    "end": "2026-12-01T00:00:00Z"
+  },
+  "model": {
+    "name": "EXAMPLE_NOT_OPERATIONAL",
+    "version": "0.0",
+    "method": "ensemble_plus_calibration",
+    "training_period": "1981-2016",
+    "calibration_period": "2017-2020"
+  },
+  "sources": [
+    {
+      "source_id": "ERA5_LAND",
+      "dataset_id": "EXAMPLE_DATASET",
+      "version": "example"
+    }
+  ],
+  "estimate": {
+    "value": 58.0,
+    "unit": "mm",
+    "probability_calibrated": 0.78
+  },
+  "uncertainty": {
+    "method": "example_predictive_interval",
+    "interval_level": 0.9,
+    "lower": 42.0,
+    "upper": 76.0
+  },
+  "validation": {
+    "status": "internal",
+    "test_period": "2021-2025",
+    "metrics": {
+      "brier_score": 0.12,
+      "roc_auc": 0.84,
+      "mae_mm": 10.0
+    },
+    "sample_size": 100
+  },
+  "data_quality": {
+    "level": "medium",
+    "missing_fraction": 0.06,
+    "notes": [
+      "EJEMPLO; cifras no operativas."
+    ]
+  },
+  "technical_confidence": "moderate",
+  "confidence_evidence": [
+    "Ejemplo de estructura, no resultado real."
+  ],
+  "official_status": "experimental",
+  "limitations": [
+    "Todos los valores son ilustrativos y no deben usarse para decisiones."
+  ]
+}

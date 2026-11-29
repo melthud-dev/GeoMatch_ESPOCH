@@ -1,0 +1,13 @@
+schema_version: "1.0"
+levels:
+  very_low:
+    description: Datos insuficientes, sin validación o fuera del dominio.
+  low:
+    description: Error alto, mala calibración o cobertura escasa.
+  moderate:
+    description: Calibración aceptable con limitaciones relevantes.
+  high:
+    description: Buen desempeño fuera de muestra y datos adecuados.
+  very_high:
+    description: Robustez temporal, espacial y entre fuentes/modelos independientes.
+rule: La confianza técnica no es la probabilidad del evento.
