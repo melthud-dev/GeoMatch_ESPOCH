@@ -41,17 +41,8 @@ Abre PowerShell en la carpeta del repositorio:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-Si PowerShell bloquea la activación del entorno, puedes ejecutar los comandos usando directamente `.venv\Scripts\python.exe`.
-
-Inicia la aplicación:
-
-```powershell
-python -m streamlit run app/streamlit_app.py
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
 ```
 
 Streamlit abrirá la app en el navegador, normalmente en `http://localhost:8501`.
@@ -62,10 +53,8 @@ Desde la carpeta del repositorio:
 
 ```bash
 python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python -m streamlit run app/streamlit_app.py
+./.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python -m streamlit run app/streamlit_app.py
 ```
 
 ## Probar el catálogo
