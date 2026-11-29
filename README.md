@@ -18,7 +18,7 @@ El prototipo permite explorar comunidades de **Argentina, Colombia, Cuba, Ecuado
 Este repositorio incluye una base de perfiles reales (`datos/processed/perfiles.csv`) con **3.352 localidades** de los cinco países del MVP, más su ficha de procedencia. También incluye la tabla de localidades GeoNames y sus códigos ADM1 para que el selector y la agrupación por provincias funcionen como en la copia local. La redistribución de estos archivos fue confirmada por el equipo; cada fuente conserva sus requisitos de atribución, documentados en `docs/FUENTES_Y_LICENCIAS.md`. La ficha del perfil marca la calidad como pendiente de revisión.
 
 Los rásteres originales y la caché de series diarias (`datos/derived/series_diarias/`, unos 114 MB) se excluyen para mantener el clon liviano. La app usa los perfiles reales incluidos para el ranking; si el archivo de perfiles no está disponible, genera datos sintéticos de demostración. Las vistas que consultan fuentes dinámicas requieren conexión a Internet.
-
+Versión del programa funcional , final  https://ganora-ec.com/ambientia/
 El alcance de la primera versión, las limitaciones científicas, la metodología de afinidad y la metodología temporal se describen en:
 
 - [`docs/ALCANCE_PROYECTO.md`](docs/ALCANCE_PROYECTO.md)
