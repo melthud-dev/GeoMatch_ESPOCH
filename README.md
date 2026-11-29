@@ -115,6 +115,7 @@ Representantes de la carrera de Física de la Escuela Superior Politécnica de C
 - Alejandra Vargas
 - Anthony Pérez
 - Arlane Hackney
+- Dev: Hector Urquizo
 
 ## Contexto del reto
 
