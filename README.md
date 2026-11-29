@@ -15,9 +15,9 @@ El prototipo permite explorar comunidades de **Argentina, Colombia, Cuba, Ecuado
 
 ## Estado y alcance
 
-Este repositorio contiene el prototipo, su método, catálogos y documentación. La cobertura y calidad de los resultados dependen de los datos disponibles para cada territorio y variable. Los perfiles reales y otros conjuntos de datos no se distribuyen automáticamente con el código; cada fuente conserva sus propios términos y licencias.
+Este repositorio incluye una base de perfiles reales (`datos/processed/perfiles.csv`) con **3.352 localidades** de los cinco países del MVP, más su ficha de procedencia. También incluye la tabla de localidades GeoNames y sus códigos ADM1 para que el selector y la agrupación por provincias funcionen como en la copia local. La redistribución de estos archivos fue confirmada por el equipo; cada fuente conserva sus requisitos de atribución, documentados en `docs/FUENTES_Y_LICENCIAS.md`. La ficha del perfil marca la calidad como pendiente de revisión.
 
-Los perfiles locales y la caché de series diarias generada durante el trabajo (`datos/processed/perfiles.csv` y `datos/derived/series_diarias/`) se excluyen del repositorio. La app puede iniciar con datos sintéticos de demostración; para análisis con datos reales, configura los archivos y servicios correspondientes.
+Los rásteres originales y la caché de series diarias (`datos/derived/series_diarias/`, unos 114 MB) se excluyen para mantener el clon liviano. La app usa los perfiles reales incluidos para el ranking; si el archivo de perfiles no está disponible, genera datos sintéticos de demostración. Las vistas que consultan fuentes dinámicas requieren conexión a Internet.
 
 El alcance de la primera versión, las limitaciones científicas, la metodología de afinidad y la metodología temporal se describen en:
 
@@ -75,7 +75,7 @@ El archivo de demostración contiene **300 registros sintéticos** (60 por país
 
 ## Usar perfiles propios
 
-Para cargar perfiles reales, prepara un CSV con una fila por comunidad y las columnas definidas en `config/config.yaml`, bajo `perfil` y `dimensiones`. El archivo configurado por defecto es `datos/processed/perfiles.csv`. Como contiene datos del proyecto y puede tener condiciones de uso propias, se excluye del repositorio por defecto.
+Para reemplazar o ampliar la base incluida, prepara un CSV con una fila por comunidad y las columnas definidas en `config/config.yaml`, bajo `perfil` y `dimensiones`. El archivo configurado por defecto es `datos/processed/perfiles.csv`; conserva o actualiza también su ficha de procedencia (`perfiles.metadata.json`) y las atribuciones de sus fuentes.
 
 La configuración del método está en [`config/config.yaml`](config/config.yaml); los países, fuentes, variables y reglas de calidad se documentan en `config/` y `catalog/`. Consulta [`docs/AGREGAR_TERRITORIO.md`](docs/AGREGAR_TERRITORIO.md) antes de ampliar la cobertura.
 

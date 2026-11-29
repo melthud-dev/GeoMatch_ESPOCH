@@ -18,10 +18,14 @@ Thumbs.db
 datos/raw/**
 !datos/raw/**/
 !datos/raw/**/.gitkeep
+!datos/raw/kit_reto/datos/localidades_latam_caribe_geonames.csv
+!datos/raw/geonames/admin1CodesASCII.txt
 datos/interim/**
 !datos/interim/.gitkeep
 datos/processed/**
 !datos/processed/.gitkeep
+!datos/processed/perfiles.csv
+!datos/processed/perfiles.metadata.json
 datos/derived/series_diarias/
 *.tif
 *.nc

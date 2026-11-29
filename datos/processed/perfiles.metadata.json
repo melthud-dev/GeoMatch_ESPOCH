@@ -1,0 +1,75 @@
+{
+  "dataset_id": "LATAM5_perfiles_wc2021_copdem30_power_buffer10km",
+  "country_iso3": "ARG,COL,CUB,DOM,ECU",
+  "variable_id": "land_cover,elevation,slope,precip_monthly,tmean,tmin,tmax,pet,soil_clay,soil_sand,soil_organic_carbon,soil_ph,forest_loss,surface_water,pop_density,built_up_pct,waste_sites",
+  "source_id": "ESA_WORLDCOVER_2021,COP_DEM_GLO30,NASA_POWER,GEONAMES_CITIES500,SOILGRIDS,HANSEN_GFC,JRC_GSW,GHS_POP_R2023A,GHS_BUILT_S_R2023A,CLIMATE_TRACE",
+  "product_name": "Perfil territorial por buffer circular alrededor de localidades GeoNames",
+  "version": "WorldCover v200 (2021); Copernicus DEM GLO-30; NASA POWER climatología 1991-2020; GeoNames kit del reto 2026-11-22",
+  "downloaded_at": "2026-11-28T01:11:09Z",
+  "temporal_coverage": {
+    "start": "1991-01-01",
+    "end": "2021-12-31"
+  },
+  "spatial_resolution": "buffer circular 10 km (grilla 200x200); clima por celda MERRA-2 ~0.5x0.625 grados",
+  "temporal_resolution": "estático / climatología mensual",
+  "units": "% (cobertura), m, grados, mm/año, °C",
+  "crs": "EPSG:4326",
+  "license": "Fuentes con licencias y atribuciones diversas; redistribución del derivado confirmada por el equipo. Consultar docs/FUENTES_Y_LICENCIAS.md.",
+  "redistribution_allowed": true,
+  "original_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/ ; https://copernicus-dem-30m.s3.amazonaws.com/ ; https://power.larc.nasa.gov/api/temporal/climatology/point",
+  "sha256": "fce9e157d7ff14259705315dae401e778bfba9dbfbb200543c0f2a38c59f8c21",
+  "processing_level": "derived",
+  "processing": [
+    "todas las localidades GeoNames de ARG/COL/CUB/DOM/ECU con población >= 0 (población 0 = desconocida)",
+    "rásteres leídos por ventana HTTP; WorldCover vecino más próximo; DEM bilineal; porcentajes sobre píxeles válidos dentro del círculo",
+    "clima NASA POWER 1991-2020 de la celda que contiene la localidad; precip anual = suma mensual; tmax/tmin = media de los 12 meses",
+    "pet_mm estimada con Hargreaves-Samani (no es dato de la fuente)",
+    "ocean/sin tesela/sin valor => NaN (desconocido)",
+    "[2026-11-29] capas extra por localidad: SoilGrids 2.0 0-5 cm (WCS por bloques de 1°, 0 = sin dato, conversión ÷10), Hansen GFC v1.13 lossyear (% píxeles con pérdida 2001-2025, grilla 200x200), JRC GSW v1.4 (ocurrencia media, grilla 200x200)",
+    "[2026-11-29] exposición humana por localidad: GHS POP y GHS BUILT S R2023A (E2020, 1 km, ESRI:54009); media de las celdas cuyo centro cae en el buffer geodésico de 10 km proyectado; nodata excluido; >50 % faltante = desconocido",
+    "[2026-11-29] residuos: nº de sitios Climate TRACE v7 (solid-waste-disposal, 2024) con centroide a ≤ 10 km (haversine) de la localidad"
+  ],
+  "parents": [
+    "datos/raw/kit_reto/datos/localidades_latam_caribe_geonames.csv"
+  ],
+  "quality": {
+    "status": "unreviewed",
+    "missing_fraction": {
+      "precip_anual_mm": 0.0,
+      "tmean_c": 0.0,
+      "tmin_c": 0.0,
+      "tmax_c": 0.0,
+      "pet_mm": 0.0,
+      "pdsi": 1.0,
+      "elevation_m": 0.0,
+      "slope_deg": 0.0,
+      "runoff_mm": 1.0,
+      "surface_water_pct": 0.0,
+      "tree_pct": 0.0,
+      "crop_pct": 0.0,
+      "grass_pct": 0.0,
+      "urban_pct": 0.0,
+      "pop_density_km2": 0.001,
+      "built_pct": 0.0,
+      "forest_loss_pct": 0.0,
+      "waste_sites_10km": 0.0,
+      "soil_clay_pct": 0.529,
+      "soil_sand_pct": 0.529,
+      "soil_soc_gkg": 0.529,
+      "soil_ph": 0.529
+    },
+    "range_checks": [],
+    "notes": [
+      "El clima es regional (celda ~50 km): varias localidades comparten el mismo valor y la elevación de la celda difiere de la del lugar.",
+      "pdsi y runoff_mm no están disponibles en este perfil (100 % faltante); el caudal de río no está incorporado en esta versión.",
+      "Las propiedades de suelo tienen 52,9 % de faltantes; ausencia de dato significa desconocido, nunca cero.",
+      "Cobertura, agua, pérdida de bosque, exposición y residuos se derivan de las fuentes indicadas en el catálogo.",
+      "waste_sites_10km cuenta sitios DOCUMENTADOS por Climate TRACE; 0 no prueba ausencia de residuos (inventario incompleto)."
+    ]
+  },
+  "citation": "ESA WorldCover 2021 v200; Copernicus DEM GLO-30; NASA POWER (MERRA-2); GeoNames; SoilGrids 2.0; Hansen GFC v1.13; JRC GSW v1.4; GHSL POP/BUILT-S R2023A; Climate TRACE v7. Consultar las atribuciones por fuente en docs/FUENTES_Y_LICENCIAS.md.",
+  "notes": [
+    "Generado por scripts/construir_perfiles.py",
+    "El equipo confirmó la redistribución de este perfil derivado el 2026-11-29; conservar las atribuciones y condiciones indicadas para cada fuente."
+  ]
+}
